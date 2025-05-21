@@ -1,4 +1,4 @@
-#!/usr/bin/env python2
+#!/usr/bin/env python3
 import argparse
 parser = argparse.ArgumentParser()
 parser.add_argument("-i", help="input a txt file (ex. ./${YOUR_PATH}/AlignmentFile_iter11.txt)", type=str, required=True)
@@ -35,17 +35,17 @@ def init(): #{{{
     return d
 #}}}
 def print_delimeter(): #{{{
-    print "\n--------------------------------------------------\n"
+    print("\n--------------------------------------------------\n")
 #}}}
 def print_content(d): #{{{
     for l in detector_labels:
         for v in spatial_variables:
             keyword = l + v
-            print "%s: %.4f" % (keyword, d[l][v])
+            print("%s: %.4f" % (keyword, d[l][v]))
     print_delimeter()
 #}}}
 def print_slide_table(title, d): #{{{
-    print title
+    print(title)
     for l in detector_labels:
         output = l
         for v in [ "dX", "dY", "dZ", "dAlpha", "dBeta", "dGamma"]:
@@ -55,7 +55,7 @@ def print_slide_table(title, d): #{{{
             else: # dAlpha, dBeta, dGamma in unit of mrad.
                 info = ", %.1f" % (d[l][v]*1000.)
             output += info
-        print output
+        print(output)
     print_delimeter()
 #}}}
 def load_from_inputMatrix(): #{{{
@@ -74,23 +74,23 @@ def load_from_inputMatrix(): #{{{
         v = key[4:]
         dict_data[l][v] += value
 
-        if key=='ESmRdAlpha': print "%s %.5f" % (key, value)
+        if key=='ESmRdAlpha': print("%s %.5f" % (key, value))
 
         continue
 
         # method 1
         found = False
         for l in detector_labels:
-            print ">>> first layer", l
+            print(">>> first layer", l)
             for v in spatial_variables:
-                print ">>> 2nd layer", v
+                print(">>> 2nd layer", v)
                 keyword = l + v
                 if keyword in line:
                     found = True
                     value = float( line.strip().split('(')[1].split(')')[0] )
                     dict_data[l][v] += value
 
-                    if keyword=='ESpFdX': print "%s %.4f" % (keyword, value)
+                    if keyword=='ESpFdX': print("%s %.4f" % (keyword, value))
 
                     if found: break
             if found: break
@@ -113,7 +113,7 @@ def load(keyword): #{{{
         if keyword in line: start = True
         if start and counter<9:
             info = line.strip()
-            print info
+            print(info)
             #--------------- format of expected output ---------------#
             #-F X: -0.0970111, Y: -0.517947, Z: -304.364
             #-R X: 0.00744316, Y: -0.584197, Z: -308.899
@@ -183,15 +183,15 @@ def report(dict_data): #{{{
             summary += "%s"   % dict_data[l][v]
             if counter < 8: summary += ", "
 
-        print "%s = {%s};" % (map_cpp_array[v], summary)
+        print("%s = {%s};" % (map_cpp_array[v], summary))
 
-    print ""
-    print "DVec alphaVec   ( Ar_Alpha, Ar_Alpha+8 );"
-    print "DVec betaVec    ( Ar_Beta,  Ar_Beta+8  );"
-    print "DVec gammaVec   ( Ar_Gamma, Ar_Gamma+8 );"
-    print "DVec xtranslVec ( Ar_X,     Ar_X+8     );"
-    print "DVec ytranslVec ( Ar_Y,     Ar_Y+8     );"
-    print "DVec ztranslVec ( Ar_Z,     Ar_Z+8     );"
+    print("")
+    print("DVec alphaVec   ( Ar_Alpha, Ar_Alpha+8 );")
+    print("DVec betaVec    ( Ar_Beta,  Ar_Beta+8  );")
+    print("DVec gammaVec   ( Ar_Gamma, Ar_Gamma+8 );")
+    print("DVec xtranslVec ( Ar_X,     Ar_X+8     );")
+    print("DVec ytranslVec ( Ar_Y,     Ar_Y+8     );")
+    print("DVec ztranslVec ( Ar_Z,     Ar_Z+8     );")
 
     print_delimeter()
 #}}}

@@ -12,7 +12,7 @@ process.load("TrackPropagation.SteppingHelixPropagator.SteppingHelixPropagatorAl
 ## See https://twiki.cern.ch/twiki/bin/view/CMSPublic/SWGuideFrontierConditions
 from Configuration.AlCa.GlobalTag import GlobalTag
 #process.GlobalTag = GlobalTag(process.GlobalTag, 'auto:run3_data', '')
-process.GlobalTag = GlobalTag(process.GlobalTag, '140X_dataRun3_Prompt_v2', '')
+process.GlobalTag = GlobalTag(process.GlobalTag, '150X_dataRun3_Prompt_v1', '')
 
 ## Conditions for ES and TRK. Comment out for tutorial purpose
 process.GlobalTag.toGet = cms.VPSet(
@@ -22,6 +22,14 @@ process.GlobalTag.toGet = cms.VPSet(
 #        ),
         cms.PSet(record = cms.string("TrackerAlignmentRcd"),
                  tag = cms.string("TrackerAlignment_PCL_byRun_v2_express"),
+                 connect = cms.string("frontier://FrontierProd/CMS_CONDITIONS")
+        ),
+        cms.PSet(record = cms.string("TrackerSurfaceDeformationRcd"),
+                 tag = cms.string("TrackerSurafceDeformations_v1_express"),
+                 connect = cms.string("frontier://FrontierProd/CMS_CONDITIONS")
+        ),
+        cms.PSet(record = cms.string("TrackerAlignmentErrorExtendedRcd"),
+                 tag = cms.string("TrackerAlignmentExtendedErr_2009_v2_express_IOVs"),
                  connect = cms.string("frontier://FrontierProd/CMS_CONDITIONS")
         )
 )

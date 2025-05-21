@@ -9,9 +9,9 @@ args = parser.parse_args()
 
 directory = args.o
 path = os.getcwd().split("/test/condor")[0]
-store_path = '/eos/user/t/tihsu/esalignment'
+store_path = '/eos/user/t/tihsu/esalignment-2025'
 
-NumberExpectedOutputFiles = 646 # use part of 2022 data for tutorial purpose
+NumberExpectedOutputFiles = 45 # use part of 2022 data for tutorial purpose
 
 #----------------------------------------------------------------------------------------------------
 
@@ -92,7 +92,7 @@ def run(iteration):
     import toolbox.metaData as m
     with open("./submit/exe.sub", 'w') as fsub:
         fsub.write(m.content.format(PATH=path, ITERN=iteration, DIR=directory, STOREPATH=store_path))
-        for i in range(NumberExpectedOutputFiles):
+        for i in range(12, 57): # 13-57
           idx_str = str(i+1)
           if len(idx_str) == 1:
             idx_str = '0' + idx_str
