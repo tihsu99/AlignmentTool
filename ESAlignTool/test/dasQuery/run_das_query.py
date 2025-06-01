@@ -20,7 +20,7 @@ def search_files():
         #"/EGamma0/Run2023A-EcalESAlign-PromptReco-v2/ALCARECO",
         #"/EGamma0/Run2023B-EcalESAlign-PromptReco-v1/ALCARECO",
         #"/EGamma1/Run2023A-EcalESAlign-PromptReco-v2/ALCARECO",
-        "/EGamma1/Run2025B-EcalESAlign-PromptReco-v1/ALCARECO",
+        "/EGamma1/Run2025C-EcalESAlign-PromptReco-v1/ALCARECO",
         #"/EGamma1/Run2024B-EcalESAlign-PromptReco-v1/ALCARECO",
         #"/EGamma1/Run2024C-EcalESAlign-PromptReco-v1/ALCARECO"
     ]
